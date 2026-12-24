@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "crossingcam",
+  "title": "Crossing Cam",
+  "description": "Guess which animals appeared more often at Banff wildlife crossings. Explore Parks Canada’s camera records along the Trans-Canada Highway from 2014 to 2017.",
+  "category": "explorers",
+  "tags": [
+    "Parks Canada",
+    "wildlife crossings",
+    "camera traps",
+    "Banff",
+    "Rocky Mountains",
+    "Trans-Canada Highway",
+    "grizzly bears",
+    "elk",
+    "wolves",
+    "quiz"
+  ],
+  "icon": "camera",
+  "url": "/crossingcam/",
+  "source": "https://github.com/jsdyer/crossingcam",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Parks Canada’s 2014–2017 Banff CSV lists image dates and counts at wildlife crossings. Repeated appearances are possible, and blank cells remain blank."
   }
 }

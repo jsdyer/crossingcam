@@ -1,0 +1,10 @@
+{
+  "title": "Wildlife Crossing Structures - Banff",
+  "page": "https://open.canada.ca/data/en/dataset/d5fd45b9-7c70-4339-a68b-e60d7cbf42e8",
+  "csv": "https://open.canada.ca/data/dataset/d5fd45b9-7c70-4339-a68b-e60d7cbf42e8/resource/bd8c589f-4023-4f37-8e07-d948a8fcb6d0/download/banff_np_wildlife_crossing_structures_2014-2017_data.csv",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "resourceModified": "2024-04-29",
+  "checked": "2026-12-23",
+  "file": "sources/banff-2014-2017.csv",
+  "sha256": "3173cf57bfd43bf9b294646a68615ba35174d63db9ac3970690d863bd7aae1bf"
+}

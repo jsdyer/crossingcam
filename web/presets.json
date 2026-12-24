@@ -1,0 +1,11 @@
+{
+  "rounds": [
+    [11, "grizzly", "hiker"],
+    [24, "horse", "elk"],
+    [29, "deer", "wolf"],
+    [67, "cougar", "bike"],
+    [73, "grizzly", "wolf"]
+  ],
+  "examples": [[11, "Grizzlies & hikers"], [24, "2,166 elk detections"], [44, "A day with a lynx"]],
+  "firstRecord": 11
+}

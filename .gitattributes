@@ -1,0 +1,2 @@
+# Preserve publisher bytes including bilingual header spacing and CRLF.
+sources/*.csv -text -whitespace

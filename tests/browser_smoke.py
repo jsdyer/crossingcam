@@ -1,16 +1,13 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise the same game and evidence links at a project subpath on two screens."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
 import tempfile
-import sys
 import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -18,76 +15,104 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check(page, url, width, screenshots):
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(url)
+    page.locator('#picks button').first.wait_for()
+    page.evaluate('document.fonts.ready')
+    assert page.locator('#where').inner_text() == 'TCH Beehive East · Lake Louise'
+    assert page.locator('#picks button').first.inner_text() == 'Grizzly bears'
+    assert page.locator('#picks svg').first.evaluate('e => e.getBBox().width > 40')
+
+    def fits(name):
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if screenshots:
+            page.screenshot(path=str(screenshots / f'{name}-{width}.png'), full_page=True)
+
+    fits('quiz')
+    for i, pick in enumerate([0, 1, 1, 0, 0]):
+        page.locator('#picks button').nth(pick).press('Enter')
+        assert page.locator('#points').text_content() == f'Score {i+1}/5'
+        assert page.locator('#picks button:disabled').count() == 2
+        assert page.locator('#evidence a').last.get_attribute('href').endswith('_data.csv')
+        if i == 0:
+            assert page.locator('#picks strong').all_text_contents() == ['13', '11']
+            page.locator('#open').click()
+            assert page.url.endswith('#record=11')
+            assert '44' in page.locator('.bar').first.inner_text()
+            assert page.locator('.bar.absent').count() == 2
+            page.locator('.bar').filter(has_text='Grizzly bears').click()
+            assert 'Column K' in page.locator('#cell').inner_text()
+            assert '13' in page.locator('#cell').inner_text()
+            page.locator('#play').click()
+            assert page.locator('#feedback').is_visible()
+        if i == 4:
+            assert 'Final score 5 of 5.' in page.locator('#result').inner_text()
+        page.locator('#next').click()
+    assert page.locator('#points').text_content() == 'Score 0/5'
+    page.locator('#browse').click()
+    assert page.locator('#record option').count() == 181
+    page.locator('#subject').select_option('lynx')
+    assert page.locator('#record option').count() == 8
+    with page.expect_download() as action:
+        page.locator('#export').click()
+    assert len(action.value.path().read_text().splitlines()) == 9
+    page.locator('#region').select_option('Lake Louise')
+    page.locator('#phrase').fill('Beehive')
+    assert page.locator('#record option').count() == 1
+    page.locator('#year').select_option('2014')
+    assert page.locator('#records').is_hidden()
+    assert 'No matches' in page.locator('#matches').inner_text()
+    page.locator('#reset').click()
+    page.locator('#examples button').nth(2).click()
+    assert page.url.endswith('#record=44')
+    assert 'Jan 4, 2017 only' in page.locator('#range').inner_text()
+    assert page.locator('.bar.absent').count() == 6
+    assert page.locator('.bar').filter(has_text='Deer').locator('b').inner_text() == '0'
+    page.locator('#same button').filter(has_text='2016').click()
+    assert page.url.endswith('#record=43')
+    page.locator('#record').select_option('24')
+    assert page.url.endswith('#record=24')
+    assert page.locator('.bar').first.locator('b').inner_text() == '2,166'
+    page.locator('#share').click()
+    page.locator('#copied').wait_for()
+    assert page.locator('#copied').inner_text() == 'Record link copied.' or page.locator('#copied input').count()
+    with page.expect_download() as action:
+        page.locator('#save').click()
+    assert '"425","331","8","2166"' in action.value.path().read_text()
+    page.reload()
+    page.locator('#record').wait_for()
+    assert page.locator('#record').input_value() == '24'
+    assert page.locator('#original a').get_attribute('href') == page.locator('#source').get_attribute('href')
+    assert page.locator('#edition').inner_text().endswith('2026-12-23')
+    page.locator('#forward').click()
+    assert page.url.endswith('#record=25')
+    page.locator('#prev').click()
+    assert page.url.endswith('#record=24')
+    fits('records')
+    assert not errors, errors
+
+
 def main():
-    screenshots = ROOT / "browser-checks"
+    screenshots = ROOT / 'browser-checks'
     screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
+    with tempfile.TemporaryDirectory() as temp:
+        shutil.copytree(ROOT / 'dist', Path(temp) / 'crossingcam')
+        server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=temp))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                for mode in ("light", "dark"):
-                    page.emulate_media(color_scheme=mode)
-                    for theme in ("forest", "clay", "orchid", "lagoon", "cobalt"):
-                        ratios = page.evaluate("""theme => {
-                          document.documentElement.dataset.theme = theme;
-                          function luminance(rgb) {
-                            const values = rgb.match(/[0-9]+/g).slice(0,3).map(n => n/255)
-                              .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
-                            return .2126*values[0]+.7152*values[1]+.0722*values[2];
-                          }
-                          return [['body','body'],['#status','section'],['#input','#input'],['#sample','#sample']]
-                            .map(([fg,bg]) => {
-                              const a=luminance(getComputedStyle(document.querySelector(fg)).color);
-                              const b=luminance(getComputedStyle(document.querySelector(bg)).backgroundColor);
-                              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-                            });
-                        }""", theme)
-                        assert min(ratios) >= 4.5, (theme, mode, ratios)
-                assert not errors, errors
+                for width in (320, 1280):
+                    page = browser.new_page(viewport={'width':width, 'height':850})
+                    check(page, f'http://127.0.0.1:{server.server_port}/crossingcam/', width, screenshots)
+                    page.close()
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
         finally:
             server.shutdown()
+    print('Game, replay, source records, filters, links and CSV downloads passed on phone and desktop.')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

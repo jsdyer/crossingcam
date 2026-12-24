@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <g id="eyes">
+  <g fill="#19293a"><circle cx="43" cy="70" r="5.5"/><circle cx="85" cy="70" r="5.5"/></g>
+  <g fill="white"><circle cx="44.7" cy="68.2" r="1.9"/><circle cx="86.7" cy="68.2" r="1.9"/></g>
+ </g>
+ <g id="snout">
+  <path d="M64 77C42 76 31 111 64 111S87 76 64 77" fill="#ffdeaf"/>
+  <path d="M53 85C51 77 77 77 75 85Q65 102 53 85Z" fill="#19293a"/>
+  <path d="M64 89v9m-7 2q3 2 7-3 4 5 7 3" stroke="#19293a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+ </g>
+</defs>
+<symbol id="grizzly" viewBox="0 0 128 128">
+ <circle fill="#8b4826" cx="28" cy="36" r="19"/><circle fill="#8b4826" cx="100" cy="36" r="19"/>
+ <circle fill="#483035" cx="28" cy="36" r="12"/><circle fill="#483035" cx="100" cy="36" r="12"/>
+ <path d="M20 60Q26 25 54 25l-4-6 17 5 11-3-1 5Q103 29 108 58l9 17h-6C121 121 10 128 16 77l-6-3Z" fill="#a65b30"/>
+ <path d="M20 60q10 34 27 21l17-21 17 21q21 10 27-21l9 15h-6C121 121 10 128 16 77l-6-3Z" fill="#794128"/>
+ <path d="M33 56q6-6 14-1m33 0q7-5 14 1" stroke="#ffd491" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <use href="#eyes"/><use href="#snout"/>
+</symbol>
+<symbol id="wolf" viewBox="0 0 128 128">
+ <path d="M21 54Q14 41 20 8l29 23 12 1-3-7 15 6 7-1 28-22q7 27-1 46l13 21-7 1 7 10-16 2 2 7-30 16H52L21 95l3-7-16-2 7-10-7-1Z" fill="#3b5670"/>
+ <path d="M27 49 24 21l16 16Zm74 0 3-28-16 16Z" fill="#f99882"/>
+ <path d="m40 39 24-5 24 5 11 19-14-2-21 12-21-12-14 2Z" fill="#7e9bad"/>
+ <path d="M14 82q16-21 34-2l16-12 16 12q18-19 34 2l-8 2-34 28H56L22 84Z" fill="#f3f1da"/>
+ <use href="#eyes"/><use href="#snout"/>
+</symbol>
+<symbol id="lynx" viewBox="0 0 128 128">
+ <path d="M30 33 12 4l8 32m78-3 18-29-8 32" fill="#19293a"/>
+ <path d="M20 53 17 19l28 17q17-5 38 0l28-17-3 34 10 20-8 2 9 22-11-7-4 19-16-6-24 8-24-8-16 6-4-19-11 7 9-22-8-2Z" fill="#bf844d"/>
+ <path d="m25 47-3-17 14 11Zm78 0 3-17-14 11Z" fill="#583f39"/>
+ <path d="m64 53-6-20 12 1Zm-9 0L41 36l9-1Zm18 0 14-17-9-1ZM18 66l14 11-17-5Zm92 0L96 77l17-5Z" fill="#805139"/>
+ <path d="M20 77 47 85 64 65l17 20 27-8-9 29-17-8-18 11-18-11-17 8Z" fill="#fff1ce"/>
+ <use href="#eyes"/><use href="#snout"/>
+</symbol>
+<symbol id="cougar" viewBox="0 0 128 128">
+ <path d="M35 57Q3 53 15 23q13-13 35 12m43 22q32-4 20-34-13-13-35 12" fill="#583435"/>
+ <path d="M33 49Q12 45 21 29l27 10m47 10q21-4 12-20L80 39" fill="#e69a85"/>
+ <path d="M64 30c-44 0-45 17-44 50l11 15 23 15h20l23-15 11-15C109 47 108 30 64 30" fill="#c7783a"/>
+ <path d="M23 66 34 56l15 5-14 3 6 11Zm82 0L94 56 79 61l14 3-6 11Z" fill="#ffcb8e"/>
+ <path d="M45 83q19-24 38 0l7 14q-24 25-52 0Z" fill="#fff2cc"/>
+ <use href="#eyes"/><use href="#snout"/>
+</symbol>
+<symbol id="elk" viewBox="0 0 128 128">
+ <g fill="none" stroke="#58372f" stroke-width="5" stroke-linecap="round">
+  <path d="M51 57Q3 44 16 6m27 43Q22 30 30 12M20 33 7 23m37 20-2-17M77 57q48-13 35-51M85 49q21-19 13-37m10 21 13-10M84 43l2-17"/>
+ </g>
+ <path d="M39 72Q13 77 6 48q30-4 45 15m38 9q26 5 33-24-30-4-45 15" fill="#ad6734"/>
+ <path d="M39 65Q25 69 16 54q16-1 23 11m50 0q14 4 23-11-16-1-23 11" fill="#603737"/>
+ <path d="m33 70 9-23 22-4 22 4 9 23-8 30-23 21-23-21Z" fill="#794128"/>
+ <path d="m44 51 20-8 20 8-20 30Z" fill="#b06b37"/>
+ <use href="#eyes"/><use href="#snout"/>
+</symbol>
+<symbol id="deer" viewBox="0 0 128 128">
+ <path d="M42 61Q11 60 6 18q36 2 43 30m37 13q31-1 36-43-36 2-43 30" fill="#ab5a32"/>
+ <path d="M40 55Q18 49 16 27q21 6 24 28m48 0q22-6 24-28-21 6-24 28" fill="#f2ac86"/>
+ <path d="M64 31Q20 35 31 80l23 29h20l23-29q11-45-33-49Z" fill="#cb773f"/>
+ <path d="M34 74q5 12 19 0l10 21 12-21q13 12 19 0l-16 32-14 6-14-6Z" fill="#ffe0b3"/>
+ <path d="m33 60 17-3m28 0 17 3m-43-17 3 2m18 0 3-2m-12 6v2" fill="none" stroke="#ffeecc" stroke-width="5" stroke-linecap="round"/>
+ <use href="#eyes"/><use href="#snout"/>
+</symbol>
+<symbol id="hiker" viewBox="0 0 128 128">
+ <rect x="14" y="47" width="94" height="69" rx="18" fill="#26384b"/>
+ <rect x="17" y="52" width="35" height="44" rx="10" fill="#5e779b"/>
+ <path d="M24 118V91l26-17h25l33 17v27Z" fill="#d23f24"/>
+ <path d="M41 87 65 106 87 86 72 73H56Z" fill="#ffbc58"/>
+ <path d="M38 84q14 1 11 34m43 0q-3-34-10-35" fill="none" stroke="#25384b" stroke-width="10"/>
+ <path d="M43 29Q16 61 45 80q12 18 36 0L97 42Z" fill="#39263b"/>
+ <path d="M44 43h44v23Q83 98 62 85L45 68Z" fill="#d98e60"/>
+ <path d="m90 55 6 12-10 1m-9 7h10q-4 9-10 0" fill="#6a3838"/>
+ <circle cx="74" cy="57" r="4" fill="#19293a"/>
+ <path d="M31 45Q32 9 66 9q27 0 29 25h13l6 11Z" fill="#ba3226"/>
+ <path d="M67 10Q49 22 50 36H32Q38 9 67 10Zm-4 27h47l4 8H63Z" fill="#f5622d"/>
+ <path d="M110 62v55" stroke="#25384b" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="109" cy="100" r="10" fill="#d98e60"/>
+</symbol>
+<symbol id="horse" viewBox="0 0 128 128">
+ <path d="M50 27Q42 1 33 10L33 43 13 85l10 32h48l16-35 10 9q20 10 21-13l-18-33-20-20-3-19-14 16Z" fill="#704035"/>
+ <path d="M60 28 75 24l21 25 22 32q-4 18-20 9L69 76q4 20-18 41H34L29 84Z" fill="#bc6b3c"/>
+ <path d="M113 71 96 88q15 11 23-5Z" fill="#f5cf9c"/>
+ <circle cx="77" cy="49" r="5.5" fill="#19293a"/>
+ <circle cx="109" cy="83" r="3" fill="#19293a"/>
+ <path d="M98 55 87 85Q72 114 27 98M59 29l28 49" fill="none" stroke="#26384b" stroke-width="5"/>
+ <path d="M60 27q-33 6-39 23l9-2Q12 55 9 77l10-4L8 95l15-8 12-22Z" fill="#493544"/>
+</symbol>
+<symbol id="bike" viewBox="0 0 128 128">
+ <g stroke="#20344c" stroke-width="6" fill="none"><circle cx="28" cy="86" r="22"/><circle cx="100" cy="86" r="22"/></g>
+ <path d="m28 86 16-36 16 36H28Zm32 0 25-36H44" fill="none" stroke="#ce371b" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M100 86 77 27h16M34 37h17M39 37l5 13" fill="none" stroke="#20344c" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="60" cy="86" r="7" fill="#21344b"/>
+</symbol>
+</svg>

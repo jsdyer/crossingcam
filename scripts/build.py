@@ -72,7 +72,7 @@ def is_coolcode(tool):
             and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}")
 
 
-def render_page(page, tool, asset_prefix):
+def render_page(page, tool, asset_prefix, root=ROOT):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
         placeholder = "{{" + token + "}}"
@@ -93,7 +93,19 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    datasets = []
+    if slug == 'crossingcam':
+        data = json.loads((root / 'web/crossings.json').read_text())
+        src = data['source']
+        years = [r['year'] for r in data['rows']]
+        datasets.append({"@type": "Dataset", "@id": src["page"] + "#dataset",
+                         "name": src["title"], "url": src["page"], "license": src["licence"],
+                         "description": tool["data_info"]["detail"],
+                         "creator": {"@type": "Organization", "name": "Parks Canada"},
+                         "temporalCoverage": f"{min(years)}/{max(years)}",
+                         "distribution": {"@type": "DataDownload", "contentUrl": src["csv"],
+                                          "encodingFormat": "text/csv"}})
+    return add_search_metadata(page, tool, category="EducationalApplication", datasets=datasets)
 
 
 def build(root=ROOT):
@@ -115,7 +127,7 @@ def build(root=ROOT):
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
+        index.write_text(render_page(page, tool, "./", root), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():

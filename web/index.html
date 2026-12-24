@@ -1,40 +1,140 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="lagoon">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Explore Banff wildlife crossing camera records · CoolCode</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="font" type="font/woff2" href="./body.woff2" crossorigin>
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+  <a class="skip" href="#main">Skip to activity</a>
+  <header>
+    <nav class="frame spread" aria-label="Site">
+      <a href="https://coolcode.ca/">← CoolCode.ca</a>
+      <a href="#notes">About the counts ↓</a>
+    </nav>
+    <div class="mast">
+      <div class="scene" aria-hidden="true"></div>
+      <div class="frame">
+        <div class="intro">
+          <p class="kicker"><span class="dot"></span> Banff · 2014–2017</p>
+          <h1>{{TITLE}}</h1>
+          <p>Who used the wildlife crossings? Guess, then check the counts from Parks Canada’s cameras.</p>
+          {{COMMITMENTS}}
+        </div>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+    </div>
+  </header>
+  <main class="frame" id="main" tabindex="-1">
+    <div id="wait" role="status">Loading the camera records…</div>
+    <noscript><p>Use JavaScript to play or browse the original CSV linked below. In record 11, TCH Beehive East recorded 13 grizzly bear detections and 11 hikers and runners between January 9 and November 26, 2015.</p></noscript>
+    <nav class="modes" id="modes" hidden aria-label="Choose an activity">
+      <button id="play" aria-pressed="true" aria-controls="game">Play the quiz</button>
+      <button id="browse" aria-pressed="false" aria-controls="explorer">Explore records</button>
+    </nav>
+    <section id="game" aria-labelledby="question" hidden>
+      <div class="roundbar">
+        <span id="progress"></span><div id="trail" aria-hidden="true"></div><span id="points"></span>
+      </div>
+      <h2 id="question" tabindex="-1">Which count was higher?</h2>
+      <p id="where"></p>
+      <p class="subtitle" id="dates"></p>
+      <div id="picks"></div>
+      <p class="hint" id="hint">Pick a card. Each round compares two counts from the same camera record.</p>
+      <div id="feedback" hidden>
+        <h3 id="result" tabindex="-1"></h3>
+        <p id="explain"></p>
+        <div class="actions">
+          <button class="primary" id="next"></button>
+          <button id="open">Explore all nine counts</button>
+        </div>
+        <p id="evidence" class="small"></p>
+      </div>
     </section>
+    <section id="explorer" aria-labelledby="explore-title" hidden>
+      <div class="spread explore-head">
+        <h2 id="explore-title">Camera records</h2>
+        <span id="total" class="small"></span>
+      </div>
+      <div class="examples" id="examples" aria-label="Try an example"></div>
+      <div class="controls">
+        <label>Find a crossing<input id="phrase" type="search" placeholder="Try Beehive" maxlength="100" autocomplete="off"></label>
+        <label>Region<select id="region"><option value="">All regions</option></select></label>
+        <label>Year<select id="year"><option value="">All years</option></select></label>
+        <label>Seen at least once<select id="subject"><option value="">No filter</option></select></label>
+      </div>
+      <div class="spread browse-status">
+        <span role="status" id="matches"></span>
+        <button class="subtle" id="reset">Clear filters</button>
+      </div>
+      <div id="records">
+        <div class="picker">
+          <button id="prev" aria-label="Previous record">←</button>
+          <select id="record" aria-label="Choose a record"></select>
+          <button id="forward" aria-label="Next record">→</button>
+        </div>
+        <article aria-labelledby="place">
+          <div class="spread">
+            <p class="kicker" id="area"></p>
+            <a id="permalink"></a>
+          </div>
+          <h3 id="place"></h3>
+          <p id="range"></p>
+          <div class="legend"><span>Detections</span> · Scale from zero to <b id="scale"></b> in this record</div>
+          <div id="bars"></div>
+          <p class="note">A striped bar means the source cell is empty. A printed zero means Parks Canada recorded a zero.</p>
+          <div id="same"></div>
+          <div class="actions">
+            <button class="primary" id="share">Copy record link</button>
+            <button id="save">Save record CSV</button>
+          </div>
+          <div role="status" id="copied"></div>
+          <details id="proof" open>
+            <summary>Check this record</summary>
+            <p class="small" id="original"></p>
+            <p class="small" id="cell"></p>
+          </details>
+        </article>
+        <div class="spread directory">
+          <h3>Matching records</h3>
+          <button class="subtle" id="export"></button>
+        </div>
+        <p class="small">Choose a row to inspect it. The dates mark the first and last images. Camera effort can differ between records.</p>
+        <div id="ledger" role="region" aria-label="Matching camera records" tabindex="0"></div>
+      </div>
+    </section>
+    <aside id="notes" aria-labelledby="notes-title">
+      <p class="kicker">Reading the archive</p>
+      <h2 id="notes-title">A camera can see the same bear twice.</h2>
+      <p>The counts can include repeat appearances. The first and last image dates tell us when images were taken. We don’t know how many days each camera was active, so a higher count alone can’t tell us which crossing animals preferred.</p>
+      <details>
+        <summary>Which crossings are included?</summary>
+        <p id="coverage">These records cover the Trans-Canada Highway in Banff National Park.</p>
+        <p>The project description also mentions Highway 93 South in Kootenay. Every location in this CSV begins with TCH, so there are no separately identified Highway 93 South records to show.</p>
+        <p>We keep east and west labels separate. Even “TCH Redearth OP-East” and “TCH Redearth OP- East” stay distinct because the file gives no common identifier. The artwork is illustrative. This archive contains counts, with no photographs or live feeds.</p>
+      </details>
+      <details>
+        <summary>How are the questions scored?</summary>
+        <p>You get one point for each higher count you pick. Each question uses two published values in one row. The first game uses hand-picked comparisons. Replaying draws fresh pairs with two different positive counts. Reloading clears your score.</p>
+      </details>
+      <h3>Source and credits</h3>
+      <p>Adapted from Parks Canada’s <a href="https://open.canada.ca/data/en/dataset/d5fd45b9-7c70-4339-a68b-e60d7cbf42e8">Wildlife Crossing Structures – Banff</a> under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Independent project by CoolCode.</p>
+      <p><a id="source" href="https://open.canada.ca/data/dataset/d5fd45b9-7c70-4339-a68b-e60d7cbf42e8/resource/bd8c589f-4023-4f37-8e07-d948a8fcb6d0/download/banff_np_wildlife_crossing_structures_2014-2017_data.csv">Original bilingual CSV ↗</a> · <a href="{{SOURCE_URL}}/blob/main/sources/banff-2014-2017.csv">Saved edition</a></p>
+      <p id="edition">2014–2017 image dates · Historical edition</p>
+      <p>Guesses and searches stay in your browser. Record links contain just the CSV record number. CoolCode counts page visits. <a href="https://coolcode.ca/about/#site-statistics">Privacy</a></p>
+    </aside>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer class="frame spread">
+    <strong>By Jeffrey Dyer</strong>
+    <a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a>
+    {{ISSUE_LINK}}
+  </footer>
 </body>
 </html>
